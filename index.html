@@ -958,7 +958,7 @@ function toggleLanguage(){
 
 /* ---------- INPUT MODE ---------- */
 function switchInputMode(mode, el){
-  if (mode === 'auto' && !ROBA_CONFIG.aiApi){ showToast(currentLang==='en'?'Smart generation needs the AI server connection; use manual input for now.':'التوليد الذكي يتطلب ربط خادم الذكاء الاصطناعي؛ استخدم الإدخال اليدوي حاليًا.'); return; }
+  if (mode === 'auto' && !aiApi: '/api/ai',.aiApi){ showToast(currentLang==='en'?'Smart generation needs the AI server connection; use manual input for now.':'التوليد الذكي يتطلب ربط خادم الذكاء الاصطناعي؛ استخدم الإدخال اليدوي حاليًا.'); return; }
   document.querySelectorAll('.level-tab').forEach(t => t.classList.remove('active'));
   el.classList.add('active');
   document.getElementById('activeInputMode').value = mode;
@@ -1542,14 +1542,14 @@ function openAIChat(){ document.getElementById('aiChatWindow').classList.add('op
 function sendSuggestion(text){ document.getElementById('aiChatInput').value = text; sendAIMessage(); }
 const chatHist=[];
 function cannedReply(text){let r=aiResponses[currentLang].default;for(const k in aiResponses[currentLang]){if(text.includes(k)){r=aiResponses[currentLang][k];break}}return r}
-async function aiCall(payload){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),30000);try{const r=await fetch(ROBA_CONFIG.aiApi,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:ctl.signal});if(!r.ok)throw new Error('http '+r.status);return await r.json()}finally{clearTimeout(t)}}
+async function aiCall(payload){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),30000);try{const r=await fetch(aiApi: '/api/ai',.aiApi,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:ctl.signal});if(!r.ok)throw new Error('http '+r.status);return await r.json()}finally{clearTimeout(t)}}
 async function sendAIMessage(){
   const input=document.getElementById('aiChatInput'),text=input.value.trim().slice(0,500);
   if(!text)return;
   const body=document.getElementById('aiChatBody'),bot=h=>`<div class="ai-msg"><div class="avatar arabic">ر</div><div class="bubble">${h}</div></div>`;
   body.innerHTML+=`<div class="ai-msg user"><div class="avatar">${currentLang==='en'?'U':'أ'}</div><div class="bubble">${esc(text)}</div></div>`;
   input.value='';body.scrollTop=body.scrollHeight;playSound('click');
-  if(!ROBA_CONFIG.aiApi){setTimeout(()=>{body.innerHTML+=bot(cannedReply(text));body.scrollTop=body.scrollHeight;playSound('ai')},700);return}
+  if(!aiApi: '/api/ai',.aiApi){setTimeout(()=>{body.innerHTML+=bot(cannedReply(text));body.scrollTop=body.scrollHeight;playSound('ai')},700);return}
   body.insertAdjacentHTML('beforeend',bot('<span class="aiTyping">…</span>'));body.scrollTop=body.scrollHeight;
   const slot=body.querySelector('.aiTyping');chatHist.push({role:'user',text});
   try{
@@ -1591,7 +1591,7 @@ function initReveal(){
 
 /* ---------- EXTRA ---------- */
 /* ===== إعدادات النشر ===== */
-const ROBA_CONFIG={
+const aiApi: '/api/ai',={
   bookingUrl:'https://forms.gle/oYewMDpYvPg2hRNW9',
   embedUrl:'https://docs.google.com/forms/d/e/1FAIpQLSe1SBY0pehFhSewZAy0VVAh9ftoLzGVVq1pbRv2o178VnNW9Q/viewform?embedded=true',
   whatsapp:'201140614340', whatsappLabel:'+20 11 40614340',
@@ -1640,9 +1640,9 @@ const nrm=t=>String(t||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ
 function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>{const r=Array(n+1).fill(0);r[0]=i;return r});for(let j=0;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
 function pronOK(target,said){const t=nrm(target).replace(/^ال/,''),s2=nrm(said).split(' ').map(w=>w.replace(/^ال/,''));return s2.some(w=>1-lev(t,w)/Math.max(t.length,w.length,1)>=0.7)}
 /* ===== الحجز والصفحات القانونية ===== */
-function initBook(){const bb=document.getElementById('bookBtn'),f=document.getElementById('bookFrame'),wa=document.getElementById('waBtn');if(bb)bb.href=ROBA_CONFIG.bookingUrl;if(f)f.src=ROBA_CONFIG.embedUrl;if(wa&&ROBA_CONFIG.whatsapp){const u='https://wa.me/'+ROBA_CONFIG.whatsapp+'?text='+encodeURIComponent(T('أرغب في حجز حصة تجريبية في رُبى العربية','I would like to book a trial lesson at Roba Alarabiya'));wa.href=u;wa.textContent='WhatsApp · '+ROBA_CONFIG.whatsappLabel;wa.hidden=false;const fl=document.getElementById('waFloat');if(fl){fl.href=u;fl.hidden=false}const cl=document.getElementById('contactLink');if(cl){cl.href=u;cl.target='_blank';cl.rel='noopener'}}}
+function initBook(){const bb=document.getElementById('bookBtn'),f=document.getElementById('bookFrame'),wa=document.getElementById('waBtn');if(bb)bb.href=aiApi: '/api/ai',.bookingUrl;if(f)f.src=aiApi: '/api/ai',.embedUrl;if(wa&&aiApi: '/api/ai',.whatsapp){const u='https://wa.me/'+aiApi: '/api/ai',.whatsapp+'?text='+encodeURIComponent(T('أرغب في حجز حصة تجريبية في رُبى العربية','I would like to book a trial lesson at Roba Alarabiya'));wa.href=u;wa.textContent='WhatsApp · '+aiApi: '/api/ai',.whatsappLabel;wa.hidden=false;const fl=document.getElementById('waFloat');if(fl){fl.href=u;fl.hidden=false}const cl=document.getElementById('contactLink');if(cl){cl.href=u;cl.target='_blank';cl.rel='noopener'}}}
 const LEGAL={privacy:{ar:['سياسة الخصوصية',['لا يضع هذا الموقع ملفات تعريف ارتباط (Cookies).','يُحفظ تقدمك ونتيجة اختبار المستوى في ذاكرة متصفحك على جهازك فقط، ويمكنك مسحها في أي وقت من لوحة التقدم.','بيانات الحجز التي ترسلها عبر نموذج الحجز تعالجها الأكاديمية، وتعالجها Google بصفتها مزوّد النموذج.','للطلاب دون 18 عامًا يملأ ولي الأمر النموذج.','لطلب حذف بياناتك أو الاستفسار عنها تواصل معنا عبر نموذج الحجز.']],en:['Privacy policy',['This site does not set cookies.','Your progress and placement result are saved in your browser on your device only; you can erase them any time from the progress dashboard.','Booking data you send through the booking form is handled by the Academy, and by Google as the form provider.','For students under 18, a parent or guardian fills in the form.','To ask about or delete your data, contact us through the booking form.']]},terms:{ar:['الشروط',['اختبار المستوى والألعاب أدوات تقديرية للمساعدة على التعلم، ولا تُعدّ تقييمًا رسميًا.','الحصص المباشرة يقدمها معلمون، ويؤكد الفريق موعد كل حصة قبل انعقادها.','الرسوم والسياسات التفصيلية للحصص المدفوعة تُبلَّغ عند الحجز.']],en:['Terms',['The placement test and games are indicative learning aids, not an official assessment.','Live lessons are given by teachers, and our team confirms each lesson time before it takes place.','Fees and detailed policies for paid lessons are communicated at booking.']]}};
-function showLegal(k){const L=LEGAL[k][currentLang].slice();if(k==='privacy'&&ROBA_CONFIG.aiApi)L[1]=L[1].concat([T('المساعد الذكي يرسل نص رسالتك إلى مزوّد الذكاء الاصطناعي (Google Gemini) ليجيب عنها؛ لا تكتب بيانات شخصية. إجاباته آلية وقد تخطئ.','The AI assistant sends your message text to the AI provider (Google Gemini) to answer it; do not type personal data. Its answers are automated and may be wrong.')]);document.getElementById('legalTitle').textContent=L[0];document.getElementById('legalBody').innerHTML='<ul style="padding-inline-start:20px;margin-top:10px">'+L[1].map(x=>'<li style="margin:8px 0">'+esc(x)+'</li>').join('')+'</ul>';const d=document.getElementById('legalDlg');d.showModal?d.showModal():d.setAttribute('open','')}
+function showLegal(k){const L=LEGAL[k][currentLang].slice();if(k==='privacy'&&aiApi: '/api/ai',.aiApi)L[1]=L[1].concat([T('المساعد الذكي يرسل نص رسالتك إلى مزوّد الذكاء الاصطناعي (Google Gemini) ليجيب عنها؛ لا تكتب بيانات شخصية. إجاباته آلية وقد تخطئ.','The AI assistant sends your message text to the AI provider (Google Gemini) to answer it; do not type personal data. Its answers are automated and may be wrong.')]);document.getElementById('legalTitle').textContent=L[0];document.getElementById('legalBody').innerHTML='<ul style="padding-inline-start:20px;margin-top:10px">'+L[1].map(x=>'<li style="margin:8px 0">'+esc(x)+'</li>').join('')+'</ul>';const d=document.getElementById('legalDlg');d.showModal?d.showModal():d.setAttribute('open','')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){try{closeGameModalDirect()}catch(x){}}});
 
 /* ---------- SITUATIONS ---------- */
@@ -1790,7 +1790,7 @@ window.addEventListener('load', () => {
   updateWordOfDay();
   initReveal();
   initBook(); renderDash(); ptRender(); renderSit(); mpGame();
-  if(ROBA_CONFIG.aiApi){const ci=document.getElementById('aiChatInput');if(ci&&ci.parentElement)ci.parentElement.insertAdjacentHTML('afterend','<div style="font-size:11.5px;opacity:.7;padding:4px 12px">'+esc(T('إجابات المساعد آلية وقد تخطئ. لا تكتب بيانات شخصية.','Assistant answers are automated and may be wrong. Do not type personal data.'))+'</div>')}
+  if(aiApi: '/api/ai',.aiApi){const ci=document.getElementById('aiChatInput');if(ci&&ci.parentElement)ci.parentElement.insertAdjacentHTML('afterend','<div style="font-size:11.5px;opacity:.7;padding:4px 12px">'+esc(T('إجابات المساعد آلية وقد تخطئ. لا تكتب بيانات شخصية.','Assistant answers are automated and may be wrong. Do not type personal data.'))+'</div>')}
   try{ if(!localStorage.getItem('roba_note')) document.getElementById('storeNote').hidden=false; }catch(e){}
   setTimeout(() => selectProgram('school', true), 300);
 });
