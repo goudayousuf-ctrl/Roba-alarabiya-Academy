@@ -1,4 +1,3 @@
-/* رُبى العربية — وسيط آمن لـ Google Gemini على Vercel (/api/ai). المفتاح يبقى في Environment Variables. */
 const CHAT_SYS = `أنت «مساعد رُبى» في موقع «رُبى العربية» لتعليم العربية الفصحى لغير الناطقين بها.
 - أجب بلغة المستخدم (العربية أو الإنجليزية) وباختصار لا يتجاوز 120 كلمة.
 - الأمثلة العربية بالفصحى فقط، ومشكولة للمبتدئين.
@@ -87,4 +86,59 @@ export default async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
   if (!c.ok) return res.status(403).json({ error: 'origin' });
-  if (!env.GEMINI_API_KEY) return res.status(500).json({ error: 'not
+  if (!env.GEMINI_API_KEY) return res.status(500).json({ error: 'not_configured' });
+
+  let body;
+  try {
+    const t = await readRawBody(req);
+    if (!t || t.length > 8000) return res.status(t ? 413 : 400).json({ error: t ? 'too_large' : 'bad_json' });
+    body = JSON.parse(t);
+  } catch (e) {
+    return res.status(e && e.message === 'too_large' ? 413 : 400).json({ error: e && e.message === 'too_large' ? 'too_large' : 'bad_json' });
+  }
+
+  const forwarded = (req.headers && (req.headers['x-forwarded-for'] || req.headers['x-real-ip'])) || 'anon';
+  const ip = String(forwarded).split(',')[0].trim() || 'anon';
+  const mode = body.mode === 'content' ? 'content' : 'chat';
+  if (limited(ip, mode)) return res.status(429).json({ error: 'rate_limited' });
+
+  try {
+    if (mode === 'chat') {
+      let msgs = (Array.isArray(body.messages) ? body.messages : [])
+        .slice(-8)
+        .map(m => ({ role: m.role === 'model' ? 'model' : 'user', parts: [{ text: clip(m.text, 500) }] }))
+        .filter(m => m.parts[0].text);
+      while (msgs.length && msgs[0].role !== 'user') msgs.shift();
+      if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return res.status(400).json({ error: 'no_message' });
+      const sys = CHAT_SYS + '\nلغة واجهة الموقع الحالية: ' + (body.lang === 'en' ? 'English' : 'العربية');
+      const reply = clip(await gemini(env, sys, msgs, false), 1500);
+      if (!reply) return res.status(502).json({ error: 'empty' });
+      return res.status(200).json({ reply });
+    }
+
+    const title = clip(body.title, 80), level = LEVELS.includes(body.level) ? body.level : 'A1';
+    if (!title) return res.status(400).json({ error: 'no_title' });
+    const raw = await gemini(
+      env,
+      CONTENT_SYS,
+      [{ role: 'user', parts: [{ text: 'عنوان الدرس: «' + title + '»\nالمستوى: ' + level }] }],
+      true
+    );
+    let j;
+    try { j = JSON.parse(raw.replace(/```json|```/g, '')); } catch (e) { return res.status(502).json({ error: 'parse' }); }
+    const arr = (a, n, m) => (Array.isArray(a) ? a : []).map(x => clip(x, n)).filter(Boolean).slice(0, m);
+    const out = {
+      vocab: arr(j.vocab, 40, 10).map(x => x.replace(/[,،]/g, ' ')),
+      sentences: arr(j.sentences, 160, 8).map(x => x.replace(/\n/g, ' ')),
+      paragraph: clip(j.paragraph, 700),
+      dialogue: (Array.isArray(j.dialogue) ? j.dialogue : [])
+        .slice(0, 10)
+        .map(d => ({ speaker: clip(d && d.speaker, 20).replace(/[:|]/g, ' '), text: clip(d && d.text, 140).replace(/[:|]/g, '،') }))
+        .filter(d => d.speaker && d.text)
+    };
+    if (out.vocab.length < 3 || out.sentences.length < 2) return res.status(502).json({ error: 'thin' });
+    return res.status(200).json(out);
+  } catch (e) {
+    return res.status(502).json({ error: 'upstream' });
+  }
+}
