@@ -8,8 +8,85 @@
  *   - GEMINI_MODEL (optional): Defaults to "gemini-3.5-flash-lite"
  */
 
+const crypto = require('crypto');
+const { getLicenseFromReq, parseCookies, getSecret, DAILY_FREE_LIMIT } = require('./subscription');
+
 const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 const FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash-lite'];
+const GENERATOR_MODES = new Set(['content', 'full_lesson', 'lesson_prep', 'exercises', 'skill_task', 'writing', 'speaking_eval']);
+const IP_QUOTA_CACHE = new Map();
+
+function todayUtcKey() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function getClientIp(req) {
+  const fwd = (req.headers && (req.headers['x-forwarded-for'] || req.headers['x-real-ip'])) || '';
+  return String(fwd).split(',')[0].trim() || 'anon';
+}
+
+function readSignedQuotaCookie(req, dateKey) {
+  const cookies = parseCookies(req);
+  const raw = String(cookies.roba_quota || '').trim();
+  const dot = raw.indexOf('.');
+  if (dot <= 0) return 0;
+  const body = raw.slice(0, dot);
+  const sig = raw.slice(dot + 1);
+  const expected = crypto.createHmac('sha256', getSecret()).update(body).digest('base64url');
+  if (sig.length !== expected.length) return 0;
+  if (!crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) return 0;
+  try {
+    const parsed = JSON.parse(Buffer.from(body, 'base64url').toString('utf8'));
+    return parsed && parsed.d === dateKey ? Math.max(0, Number(parsed.u) || 0) : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function makeSignedQuotaCookie(dateKey, used) {
+  const body = Buffer.from(JSON.stringify({ d: dateKey, u: used }), 'utf8').toString('base64url');
+  const sig = crypto.createHmac('sha256', getSecret()).update(body).digest('base64url');
+  return `roba_quota=${encodeURIComponent(`${body}.${sig}`)}; Path=/; Max-Age=172800; SameSite=Lax`;
+}
+
+function getQuotaSnapshot(req) {
+  const lic = getLicenseFromReq(req);
+  if (lic) {
+    return { isPro: true, plan: lic.plan, limit: DAILY_FREE_LIMIT, used: 0, remaining: 9999, resetDate: todayUtcKey() };
+  }
+  const d = todayUtcKey();
+  const ip = getClientIp(req);
+  const memKey = `${d}:${ip}`;
+  const cookieUsed = readSignedQuotaCookie(req, d);
+  const ipUsed = IP_QUOTA_CACHE.get(memKey) || 0;
+  const used = Math.max(cookieUsed, ipUsed);
+  return {
+    isPro: false,
+    plan: 'free',
+    limit: DAILY_FREE_LIMIT,
+    used,
+    remaining: Math.max(0, DAILY_FREE_LIMIT - used),
+    resetDate: d
+  };
+}
+
+function recordGenerationUse(req, res, snap) {
+  if (snap.isPro) return snap;
+  const d = snap.resetDate;
+  const ip = getClientIp(req);
+  const nextUsed = snap.used + 1;
+  IP_QUOTA_CACHE.set(`${d}:${ip}`, nextUsed);
+  if (IP_QUOTA_CACHE.size > 2000) IP_QUOTA_CACHE.clear();
+  res.setHeader('Set-Cookie', makeSignedQuotaCookie(d, nextUsed));
+  return {
+    isPro: false,
+    plan: 'free',
+    limit: snap.limit,
+    used: nextUsed,
+    remaining: Math.max(0, snap.limit - nextUsed),
+    resetDate: d
+  };
+}
 
 function resolveModel(rawModel) {
   const m = String(rawModel || '').trim();
@@ -61,7 +138,7 @@ ${PEDAGOGICAL_CORE}
 function setCors(res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, x-roba-license');
   res.setHeader('Cache-Control', 'no-store');
 }
 
@@ -943,6 +1020,15 @@ module.exports = async function handler(req, res) {
 
   const body = await parseBodyAsync(req);
   const mode = String(body.mode || '').trim();
+  const quotaSnap = getQuotaSnapshot(req);
+
+  if (GENERATOR_MODES.has(mode) && !quotaSnap.isPro && quotaSnap.used >= quotaSnap.limit) {
+    return res.status(402).json({
+      error: 'quota_exceeded',
+      message: 'لقد استهلكت التوليدات المجانية اليومية. يتجدد الرصيد غدًا أو يمكنك الاشتراك الشهري للمتابعة بلا حدود.',
+      quota: quotaSnap
+    });
+  }
 
   try {
     let result;
@@ -966,7 +1052,14 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ error: 'unsupported_mode', receivedMode: mode || null });
     }
 
-    return res.status(result.status).json(result.payload);
+    const updatedQuota = (GENERATOR_MODES.has(mode) && result.status >= 200 && result.status < 300)
+      ? recordGenerationUse(req, res, quotaSnap)
+      : quotaSnap;
+    const outPayload = (result.payload && typeof result.payload === 'object' && !Array.isArray(result.payload))
+      ? Object.assign({}, result.payload, { _quota: updatedQuota })
+      : result.payload;
+
+    return res.status(result.status).json(outPayload);
   } catch (err) {
     console.error('[Roba AI Error]', mode, err.message);
     const isKeyErr = /api key|API_KEY_INVALID|API_KEY_HTTP_REFERRER_BLOCKED/i.test(err.message || '');
