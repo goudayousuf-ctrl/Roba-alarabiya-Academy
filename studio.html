@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>استوديو المعلم والذكاء الاصطناعي — مداد العربية | رُبى العربية</title>
+<meta name="description" content="صمّم دروسًا متكاملة (21 سؤالًا وخطة تربوية) عبر المساعد الذكي مداد العربية وحوّلها لألعاب الصغار والكبار بضغطة.">
+<meta property="og:title" content="رُبى العربية — Roba Alarabiya"><meta property="og:description" content="Your Path to Arabic · طريقك إلى العربية"><meta property="og:type" content="website">
+<meta name="theme-color" content="#1B3A5C"><link rel="icon" href="data:image/webp;base64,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">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Roba Alarabiya | رُبى العربية","description":"Live Modern Standard Arabic courses for non-native speakers","knowsLanguage":["ar","en"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/roba.css">
+</head>
+<body id="bodyDir" data-page="studio">
+<a class="skip" href="#mainContent">تخطَّ إلى المحتوى · Skip to content</a>
+<header>
+  <div class="nav-wrap">
+    <div class="logo" onclick="playSound('click'); window.location.href='index.html'">
+      <div class="logo-mark" style="overflow:hidden;background:transparent;border:none"><img src="data:image/webp;base64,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" alt="Roba Alarabiya" width="64" height="64" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div>
+      <div class="logo-text">
+        <b>Roba Academy</b>
+        <span class="arabic">رُبى العربية | تعليم مباشر بمعلمين حقيقيين</span>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html" data-view-btn="home" onclick="playSound('click')" data-i18n="nav.home">الرئيسية</a></li>
+        <li><a href="studio.html" class="nav-on" data-view-btn="studio" onclick="playSound('click')" data-i18n="nav.studio">استوديو الذكاء</a></li>
+        <li><a href="practice.html" data-view-btn="practice" onclick="playSound('click')" data-i18n="nav.practice">التعلّم والممارسة</a></li>
+        <li><a href="games.html" data-view-btn="games" onclick="playSound('click')" data-i18n="nav.games">صالة الألعاب (10)</a></li>
+        <li><a href="pricing.html" data-view-btn="pricing" onclick="playSound('click')" data-i18n="nav.pricing">الاشتراك</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="quota-pill" id="headerQuotaBtn" onclick="playSound('click'); openQuotaOrPricing()" title="الرصيد اليومي والاشتراك">✨ <span id="headerQuotaText">3/3 مجاني</span></button>
+      <button class="lang-btn" onclick="playSound('click'); toggleLanguage()" id="langLabel">English / العربية</button>
+      <button class="btn-nav" onclick="playSound('click'); openAIChat()">🤖 <span data-i18n="nav.assistant">المساعد</span></button>
+      <button class="mobile-nav-btn" onclick="playSound('click'); toggleMobileNav()" aria-label="Menu" aria-expanded="false" id="mobileNavBtn">☰</button>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="index.html" data-view-btn="home" onclick="closeMobileNav()" data-i18n="nav.home">الرئيسية</a>
+      <a href="studio.html" class="nav-on" data-view-btn="studio" onclick="closeMobileNav()" data-i18n="nav.studio">استوديو الذكاء</a>
+      <a href="practice.html" data-view-btn="practice" onclick="closeMobileNav()" data-i18n="nav.practice">التعلّم والممارسة</a>
+      <a href="games.html" data-view-btn="games" onclick="closeMobileNav()" data-i18n="nav.games">صالة الألعاب (10)</a>
+      <a href="pricing.html" data-view-btn="pricing" onclick="closeMobileNav()" data-i18n="nav.pricing">الاشتراك</a>
+    </div>
+  </div>
+</header>
+<main id="mainContent">
+<!-- ============ AI FEATURES ============ -->
+<section class="block ai-features" id="aiFeatures" data-view="studio">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow kufi" data-i18n="ai.eyebrow">تقنيات داعمة · AI Support Layer</div>
+      <h2 data-i18n="ai.title">الذكاء الاصطناعي في خدمة المعلم والطالب والمشرف</h2>
+      <p data-i18n="ai.desc">لا نستبدل المعلم البشري، بل نوظف الذكاء الاصطناعي لمساعدة المعلمين في إعداد الدروس، مساعدة الطلاب في المتابعة، وتزويد المشرفين بتقارير دقيقة.</p>
+    </div>
+    <div class="ai-grid">
+      <div class="ai-card" data-tool="1" role="button" tabindex="0"><div class="ai-icon">👨‍🏫</div><h3 data-i18n="ai.c1t">دعم المعلم الحقيقي</h3><p data-i18n="ai.c1d">حزمة تحضير حصة جاهزة من أي موضوع: الهدف، والعبارات، والحوار، والتمارين، والواجب.</p><span class="ai-open" data-i18n="ai.open">جرّب الأداة ←</span></div>
+      <div class="ai-card" data-tool="2" role="button" tabindex="0"><div class="ai-icon">🎙️</div><h3 data-i18n="ai.c2t">تحليل النطق للممارسة</h3><p data-i18n="ai.c2d">تدرّب على نطق مفردات الدرس بصوتك، ويقيس الموقع وضوح النطق على جهازك (Chrome وEdge وSafari).</p><span class="ai-open" data-i18n="ai.open">جرّب الأداة ←</span></div>
+      <div class="ai-card" data-tool="3" role="button" tabindex="0"><div class="ai-icon">📊</div><h3 data-i18n="ai.c3t">متابعة إشرافية دقيقة</h3><p data-i18n="ai.c3d">تقرير تقدم مفصّل للمتعلم بضغطة، يُرسل للمشرف أو المعلم. تحليلات الفصول المؤسسية بالتنسيق مع الأكاديمية.</p><span class="ai-open" data-i18n="ai.open">جرّب الأداة ←</span></div>
+      <div class="ai-card" data-tool="4" role="button" tabindex="0"><div class="ai-icon">🧠</div><h3 data-i18n="ai.c4t">توليد تمارين ذكية</h3><p data-i18n="ai.c4d">تمارين تفاعلية تُبنى تلقائيًا من حوارات الدروس: أكمل الجملة واختر الكلمة المناسبة.</p><span class="ai-open" data-i18n="ai.open">جرّب الأداة ←</span></div>
+      <div class="ai-card" data-tool="5" role="button" tabindex="0"><div class="ai-icon">📈</div><h3 data-i18n="ai.c5t">تقارير أداء فورية</h3><p data-i18n="ai.c5d">لوحة تقدم واضحة لولي الأمر: الكلمات والتمارين والأيام المتتالية والموضوعات المنجزة، مع مشاركة عبر واتساب.</p><span class="ai-open" data-i18n="ai.open">جرّب الأداة ←</span></div>
+      <div class="ai-card" data-tool="6" role="button" tabindex="0"><div class="ai-icon">🔊</div><h3 data-i18n="ai.c6t">مكتبة صوتية ونصوص</h3><p data-i18n="ai.c6d">استمع إلى حوارات الدروس بصوت عربي وببطء، مع النص وعباراته.</p><span class="ai-open" data-i18n="ai.open">جرّب الأداة ←</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAB ============ -->
+<section class="block lab-section" id="lab" data-view="studio">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div class="eyebrow kufi" data-i18n="lab.eyebrow">مختبر المحتوى الذكي للمعلم</div>
+      <h2 data-i18n="lab.title">ساعد معلمك في صياغة محتوى الدرس</h2>
+      <p data-i18n="lab.desc">يمكن للمعلمين والمشرفين إدخال المفردات أو عنوان الدرس، وسيقوم المحرك الذكي بتوليد الأنشطة والتمارين الداعمة للدروس الحية.</p>
+    </div>
+
+    <div class="lab-card">
+      <div class="level-tabs">
+        <div class="level-tab active" onclick="playSound('click'); switchInputMode('manual', this)">
+          ✍️ <span data-i18n="lab.manual">محتوى الدرس اليدوي</span>
+        </div>
+        <div class="level-tab" onclick="playSound('click'); switchInputMode('auto', this)">
+          🤖 <span data-i18n="lab.auto">التوليد الذكي للمحتوى</span>
+        </div>
+      </div>
+      <input type="hidden" id="activeInputMode" value="manual">
+
+      <div id="manualInputContainer">
+        <div class="entry-section-grid">
+          <div class="entry-box">
+            <label data-i18n="lab.vocabLabel">1. المفردات الجديدة (مفصولة بفواصل):</label>
+            <textarea id="inputVocab" rows="2">التُّفَّاح، المَوْز، السُّوق، البَائِع، السَّلَّة</textarea>
+          </div>
+          <div class="entry-box">
+            <label data-i18n="lab.sentLabel">2. الجمل (مفصولة بنقاط):</label>
+            <textarea id="inputSentences" rows="2">ذَهَبَ أَحْمَدُ إِلَى السُّوقِ. اشْتَرَى البَائِعُ الفَاكِهَةَ. عَادَ الطِّفْلُ مَسْرُوراً.</textarea>
+          </div>
+        </div>
+        <div class="entry-section-grid">
+          <div class="entry-box">
+            <label data-i18n="lab.paraLabel">3. الفقرة أو النص:</label>
+            <textarea id="inputParagraph" rows="3">ذَهَبَ أَحْمَدُ وَسَارَةُ إِلَى السُّوقِ الكَبِيرِ صَبَاحَ اليَوْمِ. رَأَى الأَصْدِقَاءُ البَائِعَ الطَّيِّبَ يَبِيعُ الخُضْرَوَاتِ الطَّازَجَةَ والفَاكِهَةَ اللَّذِيذَةَ.</textarea>
+          </div>
+          <div class="entry-box">
+            <label data-i18n="lab.dialLabel">4. الحوار (بصيغة: اسم:نصّ|اسم:نصّ):</label>
+            <textarea id="inputDialogue" rows="3">أحمد:السَّلَامُ عَلَيْكُم يَا بَائِعَ الفَاكِهَةِ|البائع:وَعَلَيْكُمُ السَّلَام، أَهْلاً بِكَ|أحمد:بِكَمْ التُّفَّاحُ اليَوْمَ؟|البائع:بِدِينَارٍ وَاحِدٍ لِلكِيلُو</textarea>
+          </div>
+        </div>
+      </div>
+
+      <div id="autoInputContainer" style="display:none;">
+        <div class="entry-section-grid">
+          <div class="entry-box">
+            <label data-i18n="lab.autoTitle">عنوان الدرس:</label>
+            <input type="text" id="autoLessonTitle" placeholder="مثال: رحلة في الواحة، في المطار، التعريف بالنفس...">
+          </div>
+          <div class="entry-box">
+            <label data-i18n="lab.autoLevel">المستوى اللغوي:</label>
+            <select id="autoLessonLevel">
+              <option value="A1">A1 — تأسيسي</option>
+              <option value="A2">A2 — ابتدائي</option>
+              <option value="B1">B1 — متوسط</option>
+              <option value="B2">B2 — فوق المتوسط</option>
+              <option value="C1">C1 — متقدم</option>
+            </select>
+          </div>
+        </div>
+        <div class="entry-section-grid">
+          <div class="entry-box">
+            <label data-i18n="lab.autoProg">المسار التعليمي:</label>
+            <select id="autoLessonProgram">
+              <option value="general">العربية الفصحى العامة</option>
+              <option value="school">لطلاب المدارس</option>
+              <option value="adults">للبالغين والمحادثة</option>
+              <option value="special">العربية الدبلوماسية والمهنية</option>
+              <option value="quran">القرآن والقيم الإسلامية</option>
+            </select>
+          </div>
+          <div class="entry-box">
+            <label data-i18n="lab.autoNotes">توجيهات المعلم (اختياري):</label>
+            <input type="text" id="autoLessonNotes" placeholder="مثال: التركيز على أفعال الماضي أو حوار في مطعم...">
+          </div>
+        </div>
+        <div class="topic-chips">
+          <span style="font-size:12.5px; color:#5b5346; font-weight:600;" data-i18n="lab.quickTopics">موضوعات مقترحة:</span>
+          <button type="button" class="topic-chip" onclick="pickSampleTopic('التعريف بالنفس والبلد','A1')">التعريف بالنفس</button>
+          <button type="button" class="topic-chip" onclick="pickSampleTopic('في المطار والسفر','A2')">في المطار</button>
+          <button type="button" class="topic-chip" onclick="pickSampleTopic('في المطعم وطلب الطعام','A2')">في المطعم</button>
+          <button type="button" class="topic-chip" onclick="pickSampleTopic('رحلة في الواحة والطبيعة','B1')">رحلة في الواحة</button>
+          <button type="button" class="topic-chip" onclick="pickSampleTopic('التقنية وأهمية القراءة','B2')">التقنية والقراءة</button>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+        <button class="btn-primary" id="labApplyBtn" onclick="playSound('success'); applyAndSyncDynamicContent()">
+          🚀 <span data-i18n="lab.apply">تحديث وتطبيق المحتوى على التدريبات والألعاب</span>
+        </button>
+        <button type="button" class="btn-ghost" style="padding:10px 16px; font-size:13px;" onclick="playSound('click'); copyActiveLabContent(this)">📋 <span data-i18n="common.copy">نسخ المحتوى</span></button>
+        <button type="button" class="btn-ghost" style="padding:10px 16px; font-size:13px;" onclick="playSound('click'); downloadActiveLabContent('doc')">⬇️ <span data-i18n="common.downloadWord">تحميل Word</span></button>
+        <button type="button" class="btn-ghost" style="padding:10px 16px; font-size:13px;" onclick="playSound('click'); downloadActiveLabContent('txt')">📝 <span data-i18n="common.downloadTxt">تحميل نص</span></button>
+        <span class="ai-badge light" id="labAiBadge" style="display:none;">✨ تم التوليد عبر المساعد الذكي مداد العربية وفق معايير CEFR</span>
+      </div>
+
+      <div class="game-link-bar" id="labGameLinkBar">
+        <span class="glb-txt">🎮 <span data-i18n="glb.lab">اربط هذا المحتوى مباشرة بالأنشطة والألعاب التعليمية:</span></span>
+        <div class="glb-btns">
+          <button type="button" class="btn-kids" onclick="playSound('click'); syncLabToGames('kids')">🧒 <span data-i18n="glb.kids">ألعاب الصغار</span></button>
+          <button type="button" class="btn-adults" onclick="playSound('click'); syncLabToGames('adults')">🎓 <span data-i18n="glb.adults">ألعاب الكبار</span></button>
+        </div>
+      </div>
+      <div class="fb-rate-bar" id="labFeedbackBar">
+        <span data-i18n="fb.rateHint">قيّم جودة توليد المختبر لتدريب مداد العربية:</span>
+        <button type="button" class="fb-rate-btn" onclick="rateAiInteraction('content', 1, this)" data-i18n="fb.good">👍 ممتاز</button>
+        <button type="button" class="fb-rate-btn" onclick="rateAiInteraction('content', -1, this)" data-i18n="fb.bad">👎 يحتاج تحسيناً</button>
+      </div>
+    </div>
+
+    <!-- Vocab -->
+    <div class="lab-card" id="vocabSection">
+      <h3>🗂️ <span data-i18n="lab.vocabTitle">بطاقات المفردات التفاعلية للدرس</span></h3>
+      <div style="text-align:center;">
+        <div class="flip-card" id="activeFlipCard" onclick="playSound('flip'); toggleCardFlip(this)">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="vocab-img-placeholder" id="cardIcon">🍎</div>
+              <h3 class="arabic" id="cardWordFront" style="font-size:34px; color:var(--ink);">التُّفَّاح</h3>
+              <span style="font-size:11px; color:#8a8070; margin-top:10px;" data-i18n="lab.flipHint">(اضغط لقلب البطاقة 🔄)</span>
+            </div>
+            <div class="flip-card-back">
+              <h3 class="arabic" id="cardWordBack" style="font-size:34px; color:var(--gold-bright); margin-bottom:10px;">التُّفَّاح</h3>
+              <p id="cardTranslation" style="font-size:17px; font-family:'Fraunces',serif;">Apple</p>
+              <button class="btn-primary" style="margin-top:14px; padding:9px 20px; font-size:12.5px;" onclick="event.stopPropagation(); speakArabic(document.getElementById('cardWordBack').innerText)">🔊 <span data-i18n="lab.listen">اسمع</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="seq-controls">
+          <button class="btn-primary" style="background:var(--ink); padding:10px 18px; font-size:13px;" onclick="playSound('click'); prevVocabCard()">⬅️ <span data-i18n="lab.prev">السابقة</span></button>
+          <span id="vocabCounter" style="font-weight:600; font-size:13.5px; color:var(--ink);">المفردة 1 من 5</span>
+          <button class="btn-primary" style="padding:10px 18px; font-size:13px;" onclick="playSound('click'); nextVocabCard()"><span data-i18n="lab.next">التالية</span> ➡️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sentences -->
+    <div class="lab-card" id="sentencesSection">
+      <h3>💬 <span data-i18n="lab.sentTitle">بطاقات الجمل الحية</span></h3>
+      <div style="text-align:center;">
+        <div class="flip-card" id="activeSentenceCard" onclick="playSound('flip'); toggleCardFlip(this)">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="vocab-img-placeholder">💬</div>
+              <h3 class="arabic" id="sentWordFront" style="font-size:20px; color:var(--ink);">ذَهَبَ أَحْمَدُ إِلَى السُّوقِ.</h3>
+            </div>
+            <div class="flip-card-back">
+              <h3 class="arabic" id="sentWordBack" style="font-size:18px; color:var(--gold-bright); margin-bottom:10px;">ذَهَبَ أَحْمَدُ إِلَى السُّوقِ.</h3>
+              <p id="sentTranslation" style="font-size:15px;">Ahmad went to the market.</p>
+              <button class="btn-primary" style="margin-top:14px; padding:9px 20px; font-size:12.5px;" onclick="event.stopPropagation(); speakArabic(document.getElementById('sentWordBack').innerText)">🔊 <span data-i18n="lab.listen">اسمع</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="seq-controls">
+          <button class="btn-primary" style="background:var(--ink); padding:10px 18px; font-size:13px;" onclick="playSound('click'); prevSentenceCard()">⬅️ <span data-i18n="lab.prev">السابقة</span></button>
+          <span id="sentenceCounter" style="font-weight:600; font-size:13.5px; color:var(--ink);">الجملة 1 من 3</span>
+          <button class="btn-primary" style="padding:10px 18px; font-size:13px;" onclick="playSound('click'); nextSentenceCard()"><span data-i18n="lab.next">التالية</span> ➡️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dialogue -->
+    <div class="lab-card" id="dialogueSection">
+      <h3>🗣️ <span data-i18n="lab.dialTitle">قسم الحوار التفاعلي للحصة</span></h3>
+      <p style="font-size:13.5px; color:#5b5346; margin-bottom:16px;" data-i18n="lab.dialDesc">حوار سياقي يُستخدم في الحصص الحية مع المعلم، مع إمكانية الاستماع لكل جملة:</p>
+      <div id="dialogueDisplay"></div>
+    </div>
+
+    <!-- Language Skills -->
+    <div class="lab-card" id="skillsSection">
+      <h3>🎯 <span data-i18n="lab.skillsTitle">المهارات اللغوية الأربع مع المعلم</span></h3>
+      <p style="font-size:13.5px; color:#5b5346; margin-bottom:16px;" data-i18n="lab.skillsDesc">تطوير مهارات الاستماع، التحدث المباشر، القراءة، والكتابة خلال الحصص الحية.</p>
+      <div class="program-skills" id="skillsGrid"></div>
+    </div>
+
+    <!-- Exercises -->
+    <div class="lab-card" id="exerciseSection">
+      <h3>✍️ <span data-i18n="lab.exTitle">التدريبات التفاعلية المساندة</span></h3>
+      <div id="dynamicExerciseArea"></div>
+    </div>
+
+    <!-- Reading -->
+    <div class="lab-card" id="readingSection">
+      <h3>📖 <span data-i18n="lab.readTitle">الفقرة وفهم المقروء</span></h3>
+      <button class="btn-primary" onclick="playSound('click'); toggleReadingPassage()">📖 <span data-i18n="lab.readShow">عرض النص والأسئلة</span></button>
+      <div class="reading-passage-box" id="readingPassageBox">
+        <h4 style="color:var(--ink); margin-bottom:12px;" id="displayPassageTitle">نص القراءة</h4>
+        <div class="reading-text arabic" id="displayPassageText"></div>
+        <div id="dynamicComprehensionArea"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FULL INTEGRATED LESSON GENERATOR ============ -->
+<section class="block fl-section" id="fullLessonSection" data-view="studio">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div class="eyebrow kufi" data-i18n="fl.eyebrow">مصمّم الدرس المتكامل · المساعد الذكي مداد العربية</div>
+      <h2 data-i18n="fl.title">توليد درس متكامل وفق عمر الطالب وهدفه</h2>
+      <p data-i18n="fl.desc">أنشئ خطة درس كاملة ودرسًا تفاعليًا مبنيًا عليها (بطاقات مفردات منقلبة، حوار وفقرة، 8 أسئلة مفردات، 8 أسئلة فهم مقروء، قاعدة نحوية مع 5 أسئلة، وتدريبات للمهارات الأربع) مع إمكانية التعديل والنسخ والتنزيل.</p>
+    </div>
+
+    <div class="lab-card">
+      <div class="entry-section-grid">
+        <div class="entry-box">
+          <label for="flTopic" data-i18n="fl.topicLabel">موضوع الدرس:</label>
+          <input type="text" id="flTopic" value="التَّعَارُفُ وَآدَابُ التَّحِيَّةِ" placeholder="مثال: في المطار، آداب الاستئذان، مقابلة عمل...">
+        </div>
+        <div class="entry-box">
+          <label for="flAge" data-i18n="fl.ageLabel">عمر الطالب / الفئة العمرية:</label>
+          <select id="flAge" onchange="document.getElementById('flCustomAgeWrap').style.display=this.value==='custom'?'block':'none'">
+            <option value="أطفال (6–10 سنوات)">أطفال (6–10 سنوات)</option>
+            <option value="ناشئة (11–15 سنة)">ناشئة (11–15 سنة)</option>
+            <option value="شباب وبالغون (16+ سنة)" selected>شباب وبالغون (16+ سنة)</option>
+            <option value="custom">تحديد عمر مخصص…</option>
+          </select>
+          <div id="flCustomAgeWrap" style="display:none; margin-top:8px;">
+            <input type="text" id="flCustomAge" placeholder="مثال: 9 سنوات / طلاب جامعيون...">
+          </div>
+        </div>
+      </div>
+
+      <div class="entry-section-grid">
+        <div class="entry-box">
+          <label for="flGoal" data-i18n="fl.goalLabel">الهدف من تعلّم العربية:</label>
+          <select id="flGoal">
+            <option value="التواصل اليومي والحياتي">تواصلي (الحياة اليومية والمحادثة)</option>
+            <option value="للعمل والأعمال والمراسلات المهنية">للعمل والأعمال</option>
+            <option value="أكاديمي ومدرسي">أكاديمي / في المدرسة</option>
+            <option value="تواصلي إسلامي وفهم القرآن والسيرة">تواصلي إسلامي / قرآن ودراسات</option>
+            <option value="دبلوماسي وثقافي متخصص">دبلوماسي / متخصص</option>
+          </select>
+        </div>
+        <div class="entry-box">
+          <label for="flLevel" data-i18n="fl.levelLabel">المستوى اللغوي (CEFR):</label>
+          <select id="flLevel">
+            <option value="A1">A1 — تأسيسي</option>
+            <option value="A2" selected>A2 — ابتدائي</option>
+            <option value="B1">B1 — متوسط</option>
+            <option value="B2">B2 — فوق المتوسط</option>
+            <option value="C1">C1 — متقدم</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="entry-box" style="margin-bottom:14px;">
+        <label for="flNotes" data-i18n="fl.notesLabel">توجيهات إضافية للمعلم (اختياري):</label>
+        <input type="text" id="flNotes" placeholder="مثال: ركّز على الجملة الاسمية أو أدخل آداب الضيافة...">
+      </div>
+
+      <div class="topic-chips">
+        <span style="font-size:12.5px; color:#5b5346; font-weight:600;" data-i18n="fl.presets">نماذج جاهزة للتوليد:</span>
+        <button type="button" class="topic-chip" onclick="setFlPreset('فِي المَدْرَسَةِ وَالفَصْلِ','أطفال (6–10 سنوات)','أكاديمي ومدرسي','A1')">🏫 طفل — مدرسي</button>
+        <button type="button" class="topic-chip" onclick="setFlPreset('التَّعَارُفُ وَآدَابُ التَّحِيَّةِ','شباب وبالغون (16+ سنة)','التواصل اليومي والحياتي','A1')">🤝 بالغ — تواصلي</button>
+        <button type="button" class="topic-chip" onclick="setFlPreset('اجْتِمَاعُ العَمَلِ وَالمُرَاسَلَاتُ','شباب وبالغون (16+ سنة)','للعمل والأعمال والمراسلات المهنية','B1')">💼 بالغ — للعمل</button>
+        <button type="button" class="topic-chip" onclick="setFlPreset('فَضْلُ الصِّدْقِ وَالأَمَانَةِ','ناشئة (11–15 سنة)','تواصلي إسلامي وفهم القرآن والسيرة','A2')">🕌 ناشئ — تواصلي إسلامي</button>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <button class="btn-ai" id="flGenBtn" onclick="playSound('click'); generateFullLesson()">
+          ✨ <span data-i18n="fl.generate">توليد الدرس المتكامل — المساعد الذكي مداد العربية</span>
+        </button>
+        <span class="ai-badge light" id="flSourceBadge">نموذج معروض جاهز — اضغط للتوليد المخصص</span>
+      </div>
+    </div>
+
+    <div id="flResultWrap">
+      <div class="gen-toolbar" id="flActionBar">
+        <button type="button" onclick="playSound('click'); copyFullLesson(this)">📋 <span data-i18n="fl.copy">نسخ الدرس كاملًا</span></button>
+        <button type="button" onclick="playSound('click'); downloadFullLesson('doc')">⬇️ <span data-i18n="fl.dlDoc">تحميل Word (.doc)</span></button>
+        <button type="button" onclick="playSound('click'); downloadFullLesson('html')">📄 <span data-i18n="fl.dlHtml">تحميل للطباعة (.html)</span></button>
+        <button type="button" onclick="playSound('click'); downloadFullLesson('txt')">📝 <span data-i18n="fl.dlTxt">تحميل نص (.txt)</span></button>
+        <button type="button" id="flEditToggleBtn" onclick="playSound('click'); toggleFlEdit()">✏️ <span data-i18n="fl.edit">تعديل الدرس</span></button>
+      </div>
+      <div class="game-link-bar" id="flGameLinkBar" style="margin-bottom:18px;">
+        <span class="glb-txt">🎮 <span data-i18n="glb.fl">حوّل مفردات وحوار هذا الدرس المتكامل إلى ألعاب تفاعلية:</span></span>
+        <div class="glb-btns">
+          <button type="button" class="btn-kids" onclick="playSound('click'); syncFullLessonToGames('kids')">🧒 <span data-i18n="glb.kids">تطبيق على ألعاب الصغار</span></button>
+          <button type="button" class="btn-adults" onclick="playSound('click'); syncFullLessonToGames('adults')">🎓 <span data-i18n="glb.adults">تطبيق على ألعاب الكبار</span></button>
+        </div>
+      </div>
+
+      <div class="fb-rate-bar" id="flFeedbackBar">
+        <span>🧠 <span data-i18n="fb.ask">ساعد في تطوير ذكاء «مداد العربية»: قيّم جودة هذا الدرس أو عدّله ليتعلّم أسلوبك:</span></span>
+        <button type="button" class="fb-rate-btn" onclick="playSound('click'); rateAiInteraction('full_lesson', 1, this)">👍 <span data-i18n="fb.good">ممتاز (اعتمد للتدريب)</span></button>
+        <button type="button" class="fb-rate-btn" onclick="playSound('click'); rateAiInteraction('full_lesson', -1, this)">👎 <span data-i18n="fb.bad">يحتاج تحسين</span></button>
+      </div>
+
+      <div id="flEditor" class="fl-edit-panel" style="display:none;"></div>
+
+      <div class="fl-block" id="flPlanCard">
+        <h3><span class="fl-badge-num">1</span> <span data-i18n="fl.s1">خطة الدرس التربوية</span></h3>
+        <div id="flPlanBox"></div>
+      </div>
+
+      <div class="fl-block" id="flVocabCard">
+        <h3><span class="fl-badge-num">2</span> <span data-i18n="fl.s2">مفردات الدرس (بطاقات متتابعة منقلبة)</span></h3>
+        <div id="flVocabBox"></div>
+      </div>
+
+      <div class="fl-block" id="flTextCard">
+        <h3><span class="fl-badge-num">3</span> <span data-i18n="fl.s3">عرض النص بشكلين (حوار وفقرة)</span></h3>
+        <div id="flTextBox"></div>
+      </div>
+
+      <div class="fl-block" id="flVocabQuizCard">
+        <h3><span class="fl-badge-num">4</span> <span data-i18n="fl.s4">أسئلة على مستوى المفردات (8 أسئلة موضوعية متنوعة)</span></h3>
+        <div id="flVocabQuizBox"></div>
+      </div>
+
+      <div class="fl-block" id="flReadingQuizCard">
+        <h3><span class="fl-badge-num">5</span> <span data-i18n="fl.s5">أسئلة فهم النص المقروء (8 أسئلة موضوعية متنوعة)</span></h3>
+        <div id="flReadingQuizBox"></div>
+      </div>
+
+      <div class="fl-block" id="flGrammarCard">
+        <h3><span class="fl-badge-num">6</span> <span data-i18n="fl.s6">عرض يسير للقاعدة أو التركيب + 5 أسئلة تطبيقية</span></h3>
+        <div id="flGrammarBox"></div>
+        <div id="flGrammarQuizBox"></div>
+      </div>
+
+      <div class="fl-block" id="flSkillsCard">
+        <h3><span class="fl-badge-num">7</span> <span data-i18n="fl.s7">تدريبات على المهارات الأربعة</span></h3>
+        <div id="flSkillsBox"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="footer-inner">
+    <div class="logo">
+      <div class="logo-mark" style="overflow:hidden;background:transparent;border:none"><img src="data:image/webp;base64,UklGRkgOAABXRUJQVlA4IDwOAAAwMwCdASqAAIAAPmEqj0UkIqEWy95EQAYEswHYDwMw5nfM5XZttxZbdXoZ243mI86r0uf7L1AP6T1HHoAec7/6vZc/vX/byo7bRkT975++S+0T7IPv/Mb/aeB/xS1AvXP+o9Gt/3zf+o9A7vT/ueND7BewB+YnGw+YewB/Mf7p/qf75+Q/yPf8f+s/ML2rfUv/n/03wEfzn+y/8v++e2v7B/3I9mH9hk817/mFYj3oyjm/Lorlr3JpS7U7OQ6HUsNA9d8LLjOWKTm1rUxx5znV5zxGI038UL6JRGDWsCvOcg2viQfgCXr6D+KqgPgqRGtK80KfjO0kyVbLPbDKFNlfn08EITQXDRGGw0GAzFIzz3pO6Y0s7qItnKrpRLuBtbKgntU+2qwLeaDaIZBo02g39M3i/9EAIW1MCFsJcJInNhCTdysthNs4UoPDeJyQ9AI3arSKUKKgk70zFQjWLjpR0rkiJklEJJdJek3r4eZcxerIBnTdJLB0OiN9kKBIKQp5XxnyI0nbT1bt2g25zOW31Je4DrGgX2a/FEdPbfIcgzdAAP79mmRW0L+KENUd/Gq5AAj7cLFoH93aDUEKr7n2TBvSGd+O8HwfKmsrrIoMzEAOS3d/0GnH9vgs6SEbuWv1rnha/Z9OubzJ2Z9u7MEnUJWkfAUUs7xObrT6olMBRxU51H6B9Pa0n/F9UXZk9Ceqmm1xrQgeULLZ4HEt585SnFJzUewdhgQnmxQGSX85fmbL8uA3Pa4XVMONp311pvW+2rN7+chR9JpC+9KH6c8RUfc0/BXLvZ0Y9UyWQ2glc4A0L4vyNKdcGbVU/Y5dm47A8NcHHe5lgSkMWeGVf7+mF2i1gX8KXI6/66MrCt+mMLLgAJNWnJhHZPV1XuYLGV9osEvcwa/tl5xWdbC9C47h2rYUYVKfHa/ZotYudCrjIDok5eA8PRWRRcj81+Rgyd8utM0k6cEiONHJs8qYSH15J9M5lv8Se3oiS7hznX0hV+PHS8OgsXxzjT/J5gtrmHH4EJZ2+tpZLMwpj1qsxaFi3hCgJ5BLeE3TNo2ECiZqgu7TIwLxy8TPZvEdaM3BORUL5iVbxh/gFYSWqWiK7dWj0ou5lT8t5hnWFNHo/pLW8gnu97XaQtaTW/SjCsRpQl6TpRHW4n/+u5nP2MJyvkGcagvfmWFYeIE8qqXKB1dTXr9wufYGU0ZlZfYEWN1+6Jf5QBSaV71nBKACHAYMfSnNkgm4w68YI15sigACXXJJYzKzsv2wLwSm50zgeEutMr8evmVwGfVDKRdZXzjOSD9EoIFfVsFiIgSuCmDtZ1PUFs4sBdDqlUziYEVjtvLR2+LQo3dInNsMXDmHdRXRHrali6qxjD7M3DRpZUwXXJPnPNn0IV2XJFM+OGYCLz+WClf2Ybdpo9bVCM+rMv3UJlIYgq2DKQqLAcEfDTq1AZis5gVsDEF3Up/5Kx7ZFcYIx07d+1EWzWekukh48mLQ97aY8GYQTB1Z7Uj75Y0xb4lDm1ksvvX6NOJAGx3hJORWPY2dniVhEbEylxRF4FdOmkkoBsm5k1B1Ay5Jk3V8JW8ETq0meVFPuEWTKjOHBfnMxogDo64Fk9DeAlbrsR7gireCMPQLvx0qPEJKLx9ji88t4/JqcYzdSngUEzTN2ffg5pNzENu9iyHUfKe2OzVp/KNKM5UVAW12WTLAvktCCj/2mYE7aKvxT9t53csak3X/MT2tN6xOXDbDNQAaxlcXpoSEuSaNj/CAuRX1/hVuxZR1iwx6znmiKGdn05hvyYdMwMweLzU8b+uTWOAxHI8yUSn1ijw6Qc4uFuDRKILzYLR4+iO5xtgXr0nAZhI09mrdcO6Jv6nDm8WuGDdo1z3cjKKY/Ha0kJBn+mnoJoQd6KjDb1n5uujIpok4UEH7eCmU2RwCPcCiI4sYCVXu3XrHvCMUAr0fEk32vSeVB3OJ8er6s1KskEdlApfDytHDgYtS4ljEASh6Bj+tuQZsSpPYaxh/ih7t3BXUsmJ7SUtiaXLZ7G98zy5tYVctcNX3MJRgIHZAPNNGM/NAzZwf8lw59Cq6HvifTUfZCF11n9cHJX83rcRnQctvVo1DwTxGA8nb3vv6diVPi+z3aIgruRr44hG9vpd4WYmbN5+d5xyyinrdJYIufPpanCxEzZzhrPeOG+VOZXUtj08kK4Zg4W4bJsDoSlW1GNdN/bmBubMGEUWeR1DczDCBeJgKH6m5T/Q2Es4CcBC/anJUSm21aSgvvCieuBZ9Bilqzj+mvORNS9D4crUxqgsc/bxu1ehGQznMwuTrJN/kaooFFNrxUq1ulvxRSo3DFoSuDVj4MVaE5IF2mUdG6TWJTgwOToEv9whbsZlCzdctIWa4XIFVz7inX6iTdRMU2lw00Xip2iMu3uz1sDjCR+sTn8LZSLjrR1NfqwXmScvUAeOfHF3Q2Fip6y2A/7jhY7vG3gY2h2RXICnNg72i4/FrDAAtdipnFd+63k9p6JhlyHfp1xvqRTVG41rl5korkUDKIpq5BMzr1p5AJoi2IF57H5y6Pm/Xup0auUmBdV/YjX+OHF1kP4hQslpr+vGn2W0utyJE1EB/4l6Py4+FfwDfY8P8ZcQgXJR7W2w0UY2joRzhc7aTn8NRtEHzV/MNJ2RbSUzFhnJejdlwEa7xZLFTJCjCNS4tNUD/Z01/MFkoUMKBvcb+ok06i2+aYDepBLywv7+5HVYtLhuO+l/L4giqcjgRoJqv7Ka9XfHlA2MOjR7B+x9WmQQWQC+mRR1s918mat+Zi16Vudkk/kPHcCVMmwTcCdmSRl1fKzcBzkL+MoJGWokz+h4oRXLM+HVxmMmkdpWPrnZCOp292W9C8o8fcj+IPVRWsHlkrT5uMF1BeXerqovjDxtuJk5w1HLbxmcxurawUyWV6z2O7p0G5PH+pbqikFFQ+NUvWp0gerf0ynQAWfHJ+oK/wH1U19/SDzKw771Mv97l6W9zz/aUr5LSi4w1zAcgibv2cEhDjUuAUZrPHr3RYSXpT1zDf5WwEQBzfhJ0vPX19VuaxTn+ey4pPYrDCdHyIFvS8zT8iL9KKGEjAhXr2i+aiw+V6VKzgkIY7K/Nr31MLfC5DlXs5XFoTYK/zYIBIBqvnKNwYuFHbYx/upcV9i5yIDDL2/93WJo/FPODg9e04Yd81TAJb/rQdWkTS36zaR6wa0Qhx/4sjGc1MSsprLprRK0TkUpi08E7qn8Qsl7Ys8AjfF5GXRkVhKVO9MdOfg91WSimzouxujOHeIzMB4ue9epx2Pl6TPOliem0a8ojz3KNR3/G6j6iE8634dPiNr5mcT/8Jb5e0ohbMSTINTR7MQ/J6JHYRjjiPx+IH6UngFdGocLn/PAG+au5Ai5u32AW7u/2CoJJwP/bpNr9uC9Y5bOXnUleQTYLRpWttN2A0JI2I0kV7QRbVLkRRPtOFeqQdcehhmgxSUst0yMP8hN+3OKEdVQ4zj0L3tkaH1hMxJWXleHw5ZEBRj32ucfGReJrcAGZefmyhNRoMEn9FiOfAKdCo7140NiVemu4puffzNZvXz7hUy3Gym/Uq84Mg6A1ZlU/ouv00PY+wzlKvV8bpGKyRtf3fmbOnmgjXICm0xDVRaFaXSYzPneC21Zx/nl5UgNBjxS6YcLtW2+9nUkyPTsuJC9sqozjg7FEURYQ7YAeoPNYj14vlA1ksDNN/WIiDS1H0RDnFDihq43HoNtn8DfsUn2BfATGexSEMKSylS8w393f2Zl7tZICedUCIvKDoqxfKH5JEVGhOQBlW9iC4Rh5ofpJ/tMsds3qwej6gCxTSy2SYk2nRFGw1Yi67AFsa08LCDTPPMqFMcoFMS0C39tVPWYXIBRO5F0Ia8XwSOrXQEKpO7kLfw1Oj8vV4XIvEElR8TBcrDLLurEmdKqTM0fO0EOia2qXpo/81dtI3mvJyau35JKi/XkrmzBfxHgGzxCSsiWGJNbHzY56LXPihFHmOZDSSu1FMGh3yo1MfXdqmOhvf6PTQJlBNJ46U54dRhru/PGY+0KoUZTjWa6Zq4WSv+uhjZyBRvG5eysFe7yaY2sp4r67Hs6k3dJNngPNqkCxe6xfcL0Z33CUXY6bL3YJYZN4ooaQj5Pg7tA9LlvOE5CFSpHIyEIc6wijbhO7rFY64S/e14QDN0KcxamQSsa0h6BlcbX87qbwv8a5RlhGm07p4VXqc7eGnmRfuqA8xrJY4zWbuhYJedIZV8x2qm4VXAUEp436Xif0so9aSI9eIVQh26lL2DSovHK94sPd9jfpdlOx1P9agb4hVFL/GvWaAwTNjfPrOHg5JmBS6nRQnigRqMGqNvbqcvhHIPObZLayBKQOC5WYR1hmWXttASThK9qUXQYqPUIuZvvyePG/NkC9cNsX1T8PK8fSEtKLrnHHb92XkcOhMjadmpI14Kxte4ZWmMvmagAxD2X19V47wyOXVuv4Lh3yZA7XTfU3JdGMdqWOQqlm5AYrEW5A6bIzl51oxQ1fIK5sp/sb6dA4ejB6ZPnUKgi9cxaaAPsA9w+qBCcjT/D2dO8SdOW3oDtL3YwCjXkv+/wYqzA+ek+a1fIp2REbCcTzEzMSKC8NjNPT0XhpOu2C1QQE/pJdKQYRsMV4Ho+Sec3emGRjncuM0Uaij5drpGy2cu63LNDPWXTcc5OVq7c2zfR/VRmugKtywQAQzfOT/5mZxvZYKEwB9jwRfg8VN3K1dcrO2lc9mQ+xvzjSAwmOekUMpzdDnkKWtqNDKc1i5OihdyJhBGeV0TOnTNAca+OhZ+8TaR32IdAdZ7mV7Ubabsm4OPgn8DFOpHomNC98OLAmNfhP1kKX6Rc51LXOHAR5AAAAAA==" alt="Roba Alarabiya" width="64" height="64" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div>
+      <div class="logo-text">
+        <b>Roba Academy</b>
+        <span class="arabic">رُبى العربية | تعليم مباشر بمعلمين حقيقيين</span>
+      </div>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4 data-i18n="footer.platform">المنصة</h4>
+        <a href="studio.html#aiFeatures" data-i18n="nav.studio">استوديو الذكاء</a>
+        <a href="index.html#programsSection" data-i18n="nav.programs">البرامج</a>
+        <a href="games.html" data-i18n="nav.games">صالة الألعاب (10)</a>
+        <a href="pricing.html" data-i18n="nav.pricing">الاشتراك</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.programs">البرامج</h4>
+        <a href="index.html#programsSection" data-i18n="footer.p1">لطلاب المدارس</a>
+        <a href="index.html#programsSection" data-i18n="footer.p2">للكبار</a>
+        <a href="index.html#programsSection" data-i18n="footer.p3">القرآن والتجويد</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.support">الدعم</h4>
+        <a href="#book" id="contactLink" data-i18n="footer.s1">اتصل بنا</a>
+        <a href="index.html#faq" data-i18n="footer.s2">الأسئلة الشائعة</a>
+        <a href="admin.html" data-i18n="footer.admin">مركز تدريب الذكاء</a>
+        <a href="#" onclick="showLegal('privacy');return false" data-i18n="legal.privacy">الخصوصية</a>
+        <a href="#" onclick="showLegal('terms');return false" data-i18n="legal.terms">الشروط</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span data-i18n="footer.copy">© 2026 Roba Academy — جميع الحقوق محفوظة</span>
+    <span class="kufi">MSA · الفصحى</span>
+  </div>
+</footer>
+
+<!-- ============ AI CHATBOT ============ -->
+<button class="ai-chat-toggle" onclick="playSound('click'); toggleAIChat()" title="المساعد الذكي" aria-label="Chat assistant">🤖<span class="pulse"></span></button>
+<div class="ai-chat-window" id="aiChatWindow">
+  <div class="ai-chat-header">
+    <h4><span class="status"></span> <span data-i18n="chat.title">المساعد الذكي مداد العربية</span> <span class="ai-badge">مداد العربية</span></h4>
+    <div class="chat-head-actions">
+      <button class="chat-clear-btn" onclick="playSound('click'); clearAIChat()" data-i18n="chat.clear">جديد</button>
+      <button class="ai-chat-close" onclick="playSound('click'); toggleAIChat()">×</button>
+    </div>
+  </div>
+  <div class="ai-chat-body" id="aiChatBody">
+    <div class="ai-msg">
+      <div class="avatar arabic">ر</div>
+      <div class="bubble" data-i18n="chat.welcome">أهلاً بك! أنا مساعد رُبى الإرشادي التربوي. اسألني عن برامجنا، حجز المعلمين، أو أي سؤال في العربية الفصحى وسأساعدك فوراً.</div>
+    </div>
+    <div class="ai-suggestions">
+      <span class="ai-suggestion" onclick="sendSuggestion('كيف أحجز حصة تجريبية مع معلم؟')" data-i18n="chat.s1">حجز حصة مع معلم</span>
+      <span class="ai-suggestion" onclick="sendSuggestion('ما هي البرامج المتاحة؟')" data-i18n="chat.s2">البرامج المتاحة</span>
+      <span class="ai-suggestion" onclick="sendSuggestion('اشرح لي الفرق بين الجملة الاسمية والفعلية باختصار مع أمثلة مشكولة')" data-i18n="chat.s3">شرح نحوي سريع</span>
+      <span class="ai-suggestion" onclick="sendSuggestion('كيف يساعد الذكاء الاصطناعي في رُبى العربية؟')" data-i18n="chat.s4">دور الذكاء الاصطناعي</span>
+    </div>
+  </div>
+  <div class="ai-chat-input">
+    <input type="text" id="aiChatInput" placeholder="اكتب سؤالك..." onkeydown="if(event.key==='Enter')sendAIMessage()">
+    <button id="aiChatSendBtn" onclick="playSound('click'); sendAIMessage()">➤</button>
+  </div>
+</div>
+
+<!-- ============ MODAL ============ -->
+<div class="modal-overlay" id="gameModalOverlay" onclick="closeGameModal(event)">
+  <div class="modal-content age-adults" id="gameModalCard" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h3 id="modalGameTitle">نشاط تعليمي مساند</h3>
+        <span class="ai-badge" id="modalAgeBadge">🎓 وضع الكبار</span>
+      </div>
+      <button class="modal-close" onclick="playSound('click'); closeGameModalDirect()">×</button>
+    </div>
+    <div class="modal-body" id="modalGameBody"></div>
+  </div>
+</div>
+
+<!-- ============ POLITE QUOTA LIMIT MODAL ============ -->
+<div class="modal-overlay" id="upgradeModal" onclick="if(event.target.id==='upgradeModal')closeUpgradeModal()">
+  <div class="modal-content" style="max-width:560px" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h3 id="upgTitle">✨ ما شاء الله! أتممتَ محاولاتك المجانية لليوم</h3>
+      <button class="modal-close" onclick="playSound('click'); closeUpgradeModal()">×</button>
+    </div>
+    <div class="modal-body roba-dialog-box" style="padding:26px;text-align:center">
+      <div style="font-size:48px;margin-bottom:10px">🌿💎</div>
+      <h3 id="upgHeadline" style="color:var(--ink);font-size:21px;margin-bottom:10px">استمتعت اليوم بـ 3 توليدات ذكية مجانية عبر مداد العربية!</h3>
+      <p id="upgDesc" style="font-size:14.5px;color:#5b5346;line-height:1.7;margin-bottom:18px">
+        يتجدد رصيدك المجاني تلقائيًا غدًا — أو يمكنك الانضمام للاشتراك الشهري الميسّر للحصول على <b>توليدات غير محدودة</b> من الدروس المتكاملة والتمارين، ودعم استمرار رسالة رُبى العربية في نشر الفصحى.
+      </p>
+      <div style="display:grid;gap:10px;margin-bottom:16px">
+        <button type="button" class="btn-primary" style="justify-content:center" onclick="playSound('click'); closeUpgradeModal(); openCheckoutModal('learner')">🚀 <span id="upgBtnLearner">اشترك الآن — باقة المتعلّم بلس ($9 / شهر)</span></button>
+        <button type="button" class="btn-ai" style="justify-content:center;padding:12px 18px" onclick="playSound('click'); closeUpgradeModal(); openCheckoutModal('teacher')">👨‍🏫 <span id="upgBtnTeacher">باقة المعلّم برو ($19 / شهر — بلا حدود)</span></button>
+        <button type="button" class="btn-ghost" style="justify-content:center" onclick="playSound('click'); closeUpgradeModal(); switchView('games')">🎮 <span id="upgBtnGames">أو أكمل التدريب مجانًا في صالة الألعاب الـ 10</span></button>
+      </div>
+      <div style="font-size:12.5px;color:#6c6252">
+        <a href="#" onclick="closeUpgradeModal(); openCheckoutModal('learner', true); return false" style="text-decoration:underline;color:var(--rust);font-weight:700" id="upgHaveCodeLink">لديك كود تفعيل بالفعل؟ فعّله من هنا</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CHECKOUT & SUBSCRIPTION MODAL ============ -->
+<div class="modal-overlay" id="checkoutModal" onclick="if(event.target.id==='checkoutModal')closeCheckoutModal()">
+  <div class="modal-content" style="max-width:600px" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h3 id="chkTitle">💎 تفعيل الاشتراك الشهري — رُبى العربية</h3>
+      <button class="modal-close" onclick="playSound('click'); closeCheckoutModal()">×</button>
+    </div>
+    <div class="modal-body" style="padding:24px" id="checkoutModalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<dialog id="aiDlg"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 id="aiDlgTitle" style="color:var(--ink)"></h3><button class="note-x" style="color:var(--ink)!important" onclick="document.getElementById('aiDlg').close()" aria-label="Close">×</button></div><div id="aiDlgBody"></div></dialog>
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" hidden><svg viewBox="0 0 32 32" width="28" height="28" fill="#fff" aria-hidden="true"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.7 1.500 5.700 1.500 7 0 12.600-5.600 12.600-12.500S23 3 16 3zm6.400 17.400c-.3.800-1.700 1.500-2.300 1.600-.6.100-1.300.100-2.100-.100-.5-.2-1.200-.4-2-.8-3.500-1.500-5.800-5-6-5.300-.2-.2-1.400-1.900-1.400-3.600 0-1.700.9-2.500 1.200-2.900.3-.3.700-.4.900-.4h.7c.2 0 .5-.1.800.600l1 2.500c.1.200.1.400 0 .6l-.4.600-.6.700c-.2.200-.4.400-.2.800.2.400 1 1.700 2.200 2.700 1.500 1.300 2.700 1.700 3.100 1.900.4.200.600.100.8-.1l1-1.200c.3-.3.500-.2.900-.1l2.400 1.100c.4.200.6.300.7.400.1.200.1.800-.2 1.600z"/></svg></a>
+<dialog id="legalDlg"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 id="legalTitle" style="color:var(--ink)"></h3><button class="note-x" style="color:var(--ink)!important" onclick="document.getElementById('legalDlg').close()" aria-label="Close">×</button></div><div id="legalBody"></div><p style="margin-top:16px"><button class="btn-primary" onclick="document.getElementById('legalDlg').close()" data-i18n="common.close">إغلاق</button></p></dialog>
+<div class="store-note" id="storeNote" hidden><button class="note-x" onclick="closeNote(true)" aria-label="Close" title="إغلاق">×</button><span data-i18n="note.text">نحفظ تقدمك على جهازك فقط دون ملفات تعريف ارتباط.</span><button onclick="closeNote(true)">OK</button><a onclick="showLegal('privacy')" data-i18n="legal.privacy">الخصوصية</a></div>
+<script src="assets/roba.js" defer></script>
+</body>
+</html>

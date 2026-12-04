@@ -1,0 +1,9 @@
+{
+  "name": "roba-alarabiya-academy",
+  "version": "3.2.0",
+  "private": true,
+  "description": "Roba Alarabiya (رُبى العربية) — Live Modern Standard Arabic Academy with Google Gemini Pedagogical AI",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
